@@ -1,5 +1,10 @@
 # OrionBloox: guides for Roblox developers
 
+## Field notes for adult creators (18+)
+
+- **Before you keep a plugin:** [Compare two saves and spot duplicate objects](https://gist.github.com/contactsnormal-sys/af7571c208f3ab082f99b2dc04d065ad). Includes a review sheet you can copy.
+- **Before you change a map:** [Find out why testers walked past the workshop](https://gist.github.com/contactsnormal-sys/8aa6c10efc5774a75e1c412dd2964b23). Practice reading first-minute playtest results with fictional data.
+
 ## Check your RemoteEvents on the server: a starter against spam and bad arguments
 
 If your tycoon or simulator hands out cash or rewards through a RemoteEvent, remember that the client can fire that event as often as it likes, with any arguments. Roblox's own guidance is to treat everything that arrives from the client as untrusted and to decide on the server.
