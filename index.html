@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Check your RemoteEvents on the server: a starter against spam and bad arguments | OrionBloox</title>
+<meta name="description" content="A short guide for Roblox developers: validate RemoteEvent calls on the server with a per-player rate limit and argument checks. Includes the Remote Guard Pro Studio plugin by OrionBloox.">
+<style>
+body{font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;max-width:760px;margin:0 auto;padding:24px 18px 60px;line-height:1.6;color:#1b1f24;background:#fff}
+h1{font-size:1.7rem;line-height:1.25;margin:.2em 0 .6em}h2{font-size:1.2rem;margin-top:1.8em}
+pre{background:#0f1720;color:#e6edf3;padding:14px 16px;border-radius:8px;overflow:auto;font-size:.9rem;line-height:1.45}
+code{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
+.note{background:#f4f6f8;border-left:4px solid #8a96a3;padding:10px 14px;border-radius:4px}
+a{color:#0b62c4}.cta{display:inline-block;margin-top:6px;padding:10px 16px;border-radius:8px;background:#0b62c4;color:#fff;text-decoration:none;font-weight:600}
+footer{margin-top:3em;font-size:.85rem;color:#5b6570}
+@media (prefers-color-scheme:dark){body{background:#0d1117;color:#e6edf3}.note{background:#161b22}a{color:#58a6ff}footer{color:#8b949e}}
+</style>
+</head>
+<body>
+<p><strong>OrionBloox</strong> · Roblox Studio tools</p>
+<h1>Check your RemoteEvents on the server: a starter against spam and bad arguments</h1>
+
+<p>If your tycoon or simulator hands out cash or rewards through a RemoteEvent, remember that the client can fire that event as often as it likes, with any arguments. Roblox's own guidance is to treat everything that arrives from the client as untrusted and to decide on the server.</p>
+
+<h2>The idea in three rules</h2>
+<ol>
+<li><strong>Rate-limit each player.</strong> Ignore calls that come faster than your game needs.</li>
+<li><strong>Check every argument.</strong> Type, range, and whether the thing it names really exists in your server data.</li>
+<li><strong>Refuse quietly.</strong> On a bad call, do nothing and keep the decision on the server.</li>
+</ol>
+
+<h2>A minimal server-side pattern</h2>
+<pre><code>-- ServerScriptService: minimal guard pattern
+local last = {}
+ClaimReward.OnServerEvent:Connect(function(player, rewardId)
+    local now = os.clock()
+    if last[player] and now - last[player] &lt; 1 then return end -- rate limit
+    last[player] = now
+    if typeof(rewardId) ~= "string" or not Rewards[rewardId] then return end -- argument check
+    -- grant the reward here, from server data only
+end)
+
+game:GetService("Players").PlayerRemoving:Connect(function(player)
+    last[player] = nil -- clean up
+end)</code></pre>
+<p>This shows the principle. It is not the plugin's code.</p>
+
+<h2>Remote Guard Pro (Studio plugin)</h2>
+<p>Remote Guard Pro installs this kind of starter for you, for RemoteEvents and RemoteFunctions:</p>
+<ul>
+<li>examples of rate limits, argument checks and refusal replies;</li>
+<li>Ping and ClaimReward samples;</li>
+<li>setup notes for a blank test place.</li>
+</ul>
+<p class="note"><strong>Limits.</strong> The installer adds scripts to your place, so Studio asks for your permission first. It is a starting utility for tycoon, simulator, shop or reward prototypes, not a complete solution, and it does not guarantee that your experience cannot be misused. It does not include real product IDs, hidden remote code, third-party assets, or any promise of revenue.</p>
+<p>A video preview is on the store page. Price shown on the Creator Store: 9.99 USD.</p>
+<p><a class="cta" href="https://create.roblox.com/store/asset/119401384282335">See Remote Guard Pro on the Creator Store</a></p>
+<p>In Studio: Toolbox → Creator Store → Plugins, search <em>remote security</em>.</p>
+
+<footer>
+<p>Published by OrionBloox, 16 December 2026. OrionBloox is an independent creator and is not affiliated with or endorsed by Roblox Corporation. Roblox and Roblox Studio are trademarks of Roblox Corporation.</p>
+</footer>
+</body>
+</html>
