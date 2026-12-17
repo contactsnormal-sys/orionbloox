@@ -2,6 +2,9 @@
 
 ## Field notes for adult creators (18+)
 
+- **Testing a reward button?** [Trace five requests over 2.6 seconds](claimreward-timing.md) and run a local exercise without a purchase.
+- **Choosing a Studio plugin?** [Compare a tycoon loop with server checks](studio-plugin-choice.md), including when to skip both.
+
 - **Before you keep a plugin:** [Compare two saves and spot duplicate objects](https://gist.github.com/contactsnormal-sys/af7571c208f3ab082f99b2dc04d065ad). Includes a review sheet you can copy.
 - **Before you change a map:** [Find out why testers walked past the workshop](https://gist.github.com/contactsnormal-sys/8aa6c10efc5774a75e1c412dd2964b23). Practice reading first-minute playtest results with fictional data.
 
@@ -47,7 +50,7 @@ Remote Guard Pro installs this kind of starter for you, for RemoteEvents and Rem
 
 A video preview is on the store page. Price shown on the Creator Store: 9.99 USD.
 
-**[See Remote Guard Pro on the Creator Store](https://create.roblox.com/store/asset/119401384282335)**. In Studio: Toolbox → Creator Store → Plugins, search *remote security*.
+**[See Remote Guard Pro on the Creator Store](https://create.roblox.com/store/asset/119401384282335)**. In Studio: Toolbox → Creator Store → Plugins, search *RemoteEvent security*.
 
 ---
 
